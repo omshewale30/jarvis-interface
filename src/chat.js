@@ -5,8 +5,10 @@
  * @param {string} userInput - The user's message text
  * @returns {Promise} - Promise that resolves with the agent's response
  */
+
+const apiUrl = process.env.NEXT_PUBLIC_API_URL
 export const submitChat = async (user_id, userInput) => {
-    const response = await fetch("https://portfolio-backend-htewggd9bjdyaegf.eastus-01.azurewebsites.net/chat", {
+    const response = await fetch(`${apiUrl}/chat`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
