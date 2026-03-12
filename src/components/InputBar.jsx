@@ -3,9 +3,25 @@
 import { Send } from "lucide-react"
 
 const InputBar = ({ inputValue, setInputValue, handleSendMessage, handleKeyDown, inputRef, isLoading }) => {
+    const hasInput = inputValue.trim().length > 0
+
     return (
-        <div className="relative flex items-center">
-            <div className="absolute inset-0 bg-slate-800/70 backdrop-blur-md rounded-full border border-slate-700/50"></div>
+        <div className="flex items-center gap-2">
+            {/* Terminal prompt glyph */}
+            <span
+                style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "16px",
+                    color: "var(--color-primary)",
+                    userSelect: "none",
+                    lineHeight: 1,
+                    opacity: 0.9,
+                }}
+            >
+                ›
+            </span>
+
+            {/* Text input */}
             <input
                 disabled={isLoading}
                 ref={inputRef}
@@ -14,19 +30,35 @@ const InputBar = ({ inputValue, setInputValue, handleSendMessage, handleKeyDown,
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Ask me anything about Om..."
-                className="flex-1 bg-transparent text-white placeholder-slate-400 px-4 py-3 outline-none z-10"
+                style={{
+                    fontFamily: "var(--font-mono)",
+                    fontSize: "13px",
+                    color: "var(--color-text-muted)",
+                    caretColor: "var(--color-primary)",
+                }}
+                className="flex-1 bg-transparent outline-none placeholder-[#9a8f7a]/60 disabled:opacity-50"
             />
-            <button
 
+            {/* Send button */}
+            <button
                 onClick={handleSendMessage}
-                disabled={isLoading||!inputValue.trim()}
-                className={`p-2 mr-2 rounded-full z-10 transition-all duration-200 ${
-                    inputValue.trim()
-                        ? "bg-gradient-to-r from-sky-500 to-blue-700 hover:from-sky-600 hover:to-blue-800 text-white"
-                        : "bg-slate-700/50 text-slate-400"
+                disabled={isLoading || !hasInput}
+                style={hasInput ? {
+                    backgroundColor: "var(--color-primary)",
+                    boxShadow: "var(--shadow-button)",
+                } : {
+                    backgroundColor: "rgba(200,168,130,0.12)",
+                }}
+                className={`p-1.5 rounded-md transition-all duration-200 shrink-0 ${
+                    hasInput
+                        ? "hover:scale-105 active:scale-95"
+                        : "opacity-40 cursor-not-allowed"
                 }`}
             >
-                <Send size={20} />
+                <Send
+                    size={15}
+                    style={{ color: hasInput ? "#16120d" : "var(--color-text-meta)" }}
+                />
             </button>
         </div>
     )

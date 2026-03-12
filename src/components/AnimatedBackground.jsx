@@ -23,12 +23,12 @@ const AnimatedBackground = () => {
         const particlesArray = []
         const numberOfParticles = 100
 
-        // Modern navy, black, white color scheme
+        // Warm amber/espresso color scheme
         const colors = [
-            "rgba(255, 255, 255, 0.4)", // White
-            "rgba(226, 232, 240, 0.3)", // Slate-200
-            "rgba(148, 163, 184, 0.3)", // Slate-400
-            "rgba(30, 58, 138, 0.4)", // Navy-900
+            "rgba(200, 168, 130, 0.35)", // Primary amber
+            "rgba(212, 184, 150, 0.25)", // Amber hover
+            "rgba(184, 169, 144, 0.2)",  // Subtle warm
+            "rgba(245, 240, 232, 0.15)", // Text primary
         ]
 
         // Create particles
@@ -78,11 +78,11 @@ const AnimatedBackground = () => {
         const animate = () => {
             ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-            // Create gradient background
+            // Create warm espresso gradient background
             const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height)
-            gradient.addColorStop(0, "#0a0f1a") // Dark navy/black
-            gradient.addColorStop(0.5, "#1e3a8a") // Navy blue
-            gradient.addColorStop(1, "#000000") // Black
+            gradient.addColorStop(0, "#100e09")   // Deeper espresso
+            gradient.addColorStop(0.5, "#16120d") // Base espresso
+            gradient.addColorStop(1, "#0d0b07")   // Near-black warm
 
             ctx.fillStyle = gradient
             ctx.fillRect(0, 0, canvas.width, canvas.height)
@@ -93,11 +93,11 @@ const AnimatedBackground = () => {
                 particlesArray[i].draw()
             }
 
-            // Draw large glowing orbs
-            drawGlowingOrb(canvas.width * 0.2, canvas.height * 0.3, 280, "rgba(255, 255, 255, 0.07)")     // Soft White
-            drawGlowingOrb(canvas.width * 0.8, canvas.height * 0.8, 320, "rgba(106, 90, 205, 0.09)")     // Medium Purple
-            drawGlowingOrb(canvas.width * 0.5, canvas.height * 0.5, 350, "rgba(30, 58, 138, 0.08)")      // Navy Blue
-            drawGlowingOrb(canvas.width * 0.6, canvas.height * 0.25, 260, "rgba(173, 216, 230, 0.07)")   // Light Blue
+            // Draw large glowing orbs — warm amber/espresso
+            drawGlowingOrb(canvas.width * 0.2, canvas.height * 0.3, 280, "rgba(200, 168, 130, 0.06)")   // Amber glow
+            drawGlowingOrb(canvas.width * 0.8, canvas.height * 0.8, 320, "rgba(180, 140, 90, 0.07)")    // Deeper amber
+            drawGlowingOrb(canvas.width * 0.5, canvas.height * 0.5, 350, "rgba(38, 32, 24, 0.12)")      // Elevated surface
+            drawGlowingOrb(canvas.width * 0.6, canvas.height * 0.25, 260, "rgba(212, 184, 150, 0.05)")  // Soft warm
 
 
             // Connection lines between particles
@@ -133,7 +133,7 @@ const AnimatedBackground = () => {
 
                     if (distance < maxDistance) {
                         const opacity = 1 - distance / maxDistance
-                        ctx.strokeStyle = `rgba(173, 216, 230, ${opacity * 0.12})`
+                        ctx.strokeStyle = `rgba(200, 168, 130, ${opacity * 0.1})`
 
                         ctx.lineWidth = 0.5
                         ctx.beginPath()
@@ -158,8 +158,8 @@ const AnimatedBackground = () => {
         <>
             <canvas ref={canvasRef} className="absolute inset-0 z-0" style={{ filter: "blur(1px)" }} />
 
-            {/* Additional static gradient overlay for depth */}
-            <div className="absolute inset-0 bg-gradient-to-br from-black/30 via-navy-900/20 to-black/30 z-0"></div>
+            {/* Warm espresso gradient overlay for depth */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#16120d]/40 via-transparent to-[#0d0b07]/40 z-0"></div>
         </>
     )
 }

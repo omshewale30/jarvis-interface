@@ -92,7 +92,7 @@ function App() {
   ]
 
   return (
-      <div className="relative min-h-screen w-full bg-slate-900 flex items-center justify-center overflow-hidden">
+      <div className="relative min-h-screen w-full bg-[#16120d] flex items-center justify-center overflow-hidden">
         <AnimatedBackground />
         <ChatContainer
             hasSentFirstMessage={hasSentFirstMessage}
